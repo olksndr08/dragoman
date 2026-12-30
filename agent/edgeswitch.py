@@ -276,6 +276,13 @@ def neighbours(text, mapped):
     return out
 
 
+def own_chassis(text):
+    """The switch's burned-in MAC from `show version`, lower case (the chassis ID EdgeSwitch sends in its own LLDP frames):
+    None when the answer lacks a valid MAC."""
+    mac = facts(text).get("burned in mac address", "").lower()
+    return mac if re.fullmatch(r"[0-9a-f]{2}(:[0-9a-f]{2}){5}", mac) else None
+
+
 def uptime(text):
     m = re.search(r"^System Up Time\.+ *(.*)", text, re.M)
     size = {"day": 86400, "hr": 3600, "min": 60, "sec": 1}
@@ -616,6 +623,7 @@ class EdgeSwitchBackend(CliWriteBackend):
         self._map(found)
         m = re.search(r"^Software Version\.+ *(\S+)", a["show version"], re.M)
         self._hardware = machine(a["show version"]), m[1] if m else ""
+        self.chassis = own_chassis(a["show version"]) or self.chassis
         if self.poe:
             modes, drawn = poe_modes(a[POE_PORTS]), poe_readings(a[POE_STATUS])
             self._poe = {i: {"poe_mode": {"shutdown": "off", "passive24v": "pasv24"}.get(modes[p], "auto"), **drawn.get(p, {})}
