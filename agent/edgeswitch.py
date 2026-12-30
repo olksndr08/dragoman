@@ -277,8 +277,8 @@ def neighbours(text, mapped):
 
 
 def own_chassis(text):
-    """The switch's burned-in MAC from `show version`, lower case (the chassis ID EdgeSwitch sends in its own LLDP frames):
-    None when the answer lacks a valid MAC."""
+    """The switch's burned-in MAC from `show version`, lower case; None when the answer lacks a valid MAC.
+    Taken to be the chassis ID in its own LLDP frames: not checked on a real switch yet (docs/edgeswitch.md)."""
     mac = facts(text).get("burned in mac address", "").lower()
     return mac if re.fullmatch(r"[0-9a-f]{2}(:[0-9a-f]{2}){5}", mac) else None
 

@@ -235,4 +235,4 @@ upgraded in place from 0.17.1 and from 0.18.0-rc.1; the upgrade itself changed n
 
 Not proven on a real switch: changing spanning tree, 2.5 Gbit/s set by the agent and a link with a 2.5 Gbit/s module, whether an egress limit or storm control holds the traffic to it, taking a change back, any other
 model, a port-channel with members, ports in access and trunk mode, PoE, seeding with
-`CONTROLLER_URL`, reporting `service_mac` from `show version` behind a controller, and the drawing of the other models above.
+`CONTROLLER_URL`, whether the `Burned In MAC Address` reported as `service_mac` is the chassis ID the switch sends over LLDP, and the drawing of the other models above.
