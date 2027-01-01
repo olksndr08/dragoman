@@ -249,7 +249,7 @@ class CatalystBackend(GS348TBackend):
             tagged = p.tagged & live.vlans
             if n == self.uplink and have.tagged and have.tagged != portcfg.ALL:
                 tagged |= have.tagged - {p.native}
-            elif n != self.uplink and local and have.tagged:
+            elif n != self.uplink and local and have.tagged and p.tagged:
                 have_tagged = live.vlans if have.tagged == portcfg.ALL else have.tagged
                 keep = (have_tagged & local) - {p.native}
                 if keep - tagged:
